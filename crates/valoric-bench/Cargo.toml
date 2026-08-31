@@ -1,0 +1,15 @@
+[package]
+name = "valoric-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+valoric-core = { path = "../valoric-core" }
+bytemuck = { version = "1.16", features = ["derive"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true

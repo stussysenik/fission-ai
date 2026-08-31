@@ -1,0 +1,78 @@
+schema: spec-driven
+
+context: |
+  Fission AI — the Sovereign Microkernel Engine. A sub-10MB, zero-DOM execution
+  engine that turns any structured AST into 120 FPS WebGPU graphics and native
+  binary code. Applied Computer Science PhD showcase spanning four technical
+  pillars: systems programming & memory safety, compiler pipeline design, GPU
+  graphics & rendering pipelines, and high-performance text layout & UI mechanics.
+
+  FISSION AI decomposes the browser-industrial complex into its fundamental
+  primitives: a typed IR compiler (valoric-core) and a hardware-native GPU
+  microkernel (valoric-render). The system proves that deterministic AST state
+  parsing, immediate-mode graphics, multi-target code emission, and sovereign
+  client compute can replace the web monoculture stack (React/Electron/Flutter)
+  for the next decade of computing.
+
+  Architecture (two-crate workspace):
+  - valoric-core/  — pure compiler: IR, canonical serialization, scale tokens,
+    generation pipeline, MCP server, emit targets (HTML, React, Svelte, WGSL,
+    Swift). Zero graphics dependencies. Compiles in <2s.
+  - valoric-render/ — sovereign runtime microkernel: wgpu, instanced quad batching,
+    MSDF text pipeline, input/history journal. Consumes canonical AST from
+    valoric-core via NDJSON pipe protocol. Sub-10MB binary. 120 FPS locked.
+
+  Design lineage:
+  - Zed Industries GPUI (GPU-accelerated UI in Rust — proven architecture)
+  - Pathfinder (Mozilla's GPU 2D renderer — SDF coverage dispatch)
+  - Flutter's architectural principle (direct GPU rendering, no DOM) without the
+    Dart trap or runtime bloat
+  - WebGPU/WebAssembly vision (2017 promise) actually applied to UI execution
+  - Event sourcing (append-only ledger, fold-from-genesis, invertible ops)
+
+  Technical pillars (PhD knowledge domain):
+  1. Systems Programming & Memory Safety — Rust ownership, zero-cost abstractions,
+     unsafe Rust for GPU buffer manipulation (Rustonomicon), deterministic
+     memory layout (#[repr(C)] instance buffers).
+  2. Compilers & AST Architecture — typed IR, closed algebraic types,
+     exhaustive pattern matching, canonical byte-stable serialization,
+     multi-target code emission (Cooper & Torczon IR principles).
+  3. GPU Graphics & Rendering Pipelines — WebGPU spec, wgpu crate, instanced
+     rendering, SDF/MSDF fragment shaders, single-pass draw calls
+     (Akenine-Möller rendering pipeline principles).
+  4. Text Layout & High-Performance UI — HarfBuzz shaping principles, FreeType
+     glyph metrics, multi-channel SDF atlas generation, deterministic layout.
+
+  Product positioning:
+  - The Pitch: "Sub-10MB, zero-DOM execution engine that turns structured AST
+    into 120 FPS WebGPU graphics and native binary code."
+  - The Snapdragon Angle: Compiles directly to native ARM64 with pure Vulkan/DX12/
+    WebGPU execution — instant boot, zero RAM bloat, sub-watt UI rendering.
+  - The AI Angle: MCP server streams structured JSON deltas directly into the
+    stdin pipeline at microsecond speeds — no React reconciliation, no DOM reflow.
+
+roles:
+  - Teacher sessions author specs/proposals only — zero implementation code.
+  - Student sessions implement exactly one approved change; the planning corpus
+    exists to maximize implementer correctness probability.
+  - A spec must be self-contained: implementable by a model/agent that never saw
+    the originating conversation. Ambiguity in a spec is a bug in the spec.
+  - Milestones are burst-sized (≤3 days) and gate-verified: [x] means
+    verified-and-wired; gates print what they did not prove.
+
+rules:
+  proposal:
+    - Include a "Non-goals" section
+    - One subsystem per change — decompose rather than bundle
+    - State which decisions the change depends on
+  specs:
+    - Define public interfaces as closed algebraic types (discriminated/tagged
+      unions, branded/nominal types, option over sentinel) in Rust, so illegal
+      implementations are unrepresentable
+    - Every requirement testable; no TBDs; behavior parity against reference
+      implementations gates where applicable
+    - IR/canonical serialization changes require byte-stable form and
+      round-trip tests — the wire format is the contract
+  tasks:
+    - Small, independently verifiable steps sized to one burst
+    - Never commit or stage — the user reviews and commits manually

@@ -1,0 +1,43 @@
+[package]
+name = "valoric-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+valoric-core = { path = "../valoric-core" }
+valoric-render = { path = "../valoric-render" }
+
+# Windowing (web platform support)
+winit = "0.30"
+
+# WASM bindings
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "console",
+    "Document",
+    "Element",
+    "HtmlCanvasElement",
+    "Window",
+    "MouseEvent",
+    "KeyboardEvent",
+    "WheelEvent",
+    "Performance",
+    "DomRect",
+] }
+
+# Logging
+console_error_panic_hook = "0.1"
+log = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true

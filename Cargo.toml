@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/valoric-core", "crates/valoric-render", "crates/valoric-web", "crates/valoric-bench", "crates/valoric-gpu-bench"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true

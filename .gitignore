@@ -1,0 +1,30 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# WASM generated files (regenerate with wasm-bindgen)
+www/pkg/*.wasm
+www/pkg/*.d.ts
+www/pkg/*.js
+!www/pkg/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug files
+*.pdb
+*.profraw
+
+# Don't ignore these
+!www/index.html
+!www/style.css
+!www/app.js
+!www/pkg/.gitkeep
